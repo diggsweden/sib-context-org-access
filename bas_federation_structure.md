@@ -24,10 +24,6 @@ organization = "The Swedish Agency for Digital Government (Digg)"
 
 BAS is a federation for API access based on OAuth 2.0. It is built on OpenID Federation [@!OpenID.Federation] and profiled by the "Swedish OpenID Federation Deployment and Interoperability Profile" [@!OIDC.Sweden.Federation]. BAS declares federation rules and policies in "BAS: Federation Rules and Policies 1.0" [@!BAS.Rules]. This document describes the BAS OpenID Federation structure, including the federation services provided by the Federation Operator and by the Federation Registration Operators, and provides connection information for participating parties.
 
-.# Registration Number
-
-TODO
-
 {mainmatter}
 
 # Introduction {#introduction}
@@ -48,7 +44,12 @@ This document uses the terms "Client" and "Authorization Server" as defined by T
 
 # Federation Structure {#federation_structure}
 
-<!-- TODO: Figure 1: OpenID Federation structure for BAS (temporary). The figure is to be added. -->
+INSERT:fedstructure
+<!--
+<img style="margin-bottom: 15px;" align="center" src="img/bas-structure.png"></img>
+</div>
+-->
+**Figure 1**: OpenID Federation structure for BAS.
 
 **System Access Trust Anchor**
 

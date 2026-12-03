@@ -1234,12 +1234,6 @@ li > p:last-of-type:only-child {
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">BAS is a federation for API access based on OAuth 2.0. It is built on OpenID Federation <span>[<a href="#OpenID.Federation" class="cite xref">OpenID.Federation</a>]</span> and profiled by the "Swedish OpenID Federation Deployment and Interoperability Profile" <span>[<a href="#OIDC.Sweden.Federation" class="cite xref">OIDC.Sweden.Federation</a>]</span>. BAS declares federation rules and policies in "BAS: Federation Rules and Policies 1.0" <span>[<a href="#BAS.Rules" class="cite xref">BAS.Rules</a>]</span>. This document describes the BAS OpenID Federation structure, including the federation services provided by the Federation Operator and by the Federation Registration Operators, and provides connection information for participating parties.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
-<section class="note" id="section-note.1">
-      <h2 id="name-registration-number">
-<a href="#name-registration-number" class="section-name selfRef">Registration Number</a>
-      </h2>
-<p id="section-note.1-1">TODO<a href="#section-note.1-1" class="pilcrow">¶</a></p>
-</section>
 <div id="toc">
 <section id="section-toc.1">
         <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
@@ -1347,14 +1341,20 @@ li > p:last-of-type:only-child {
       <h2 id="name-federation-structure">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-federation-structure" class="section-name selfRef">Federation Structure</a>
       </h2>
-<p id="section-2-1"><strong>System Access Trust Anchor</strong><a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">The Trust Anchor is the root of the federation and is operated by Digg as the Federation Operator. Participants within the federation configure trust to the federation by trusting the Trust Anchor federation key, see <a href="#bas_federation_environments" class="internal xref">BAS Federation Environments</a> below. In the Subordinate Statement it issues for each Federation Registration Entity.<a href="#section-2-2" class="pilcrow">¶</a></p>
-<p id="section-2-3"><strong>Resolver</strong><a href="#section-2-3" class="pilcrow">¶</a></p>
-<p id="section-2-4">The Trust Anchor exposes a resolve endpoint for resolving the metadata of Entities in the federation, according to <span><a href="https://openid.net/specs/openid-federation-1_0.html" class="relref">Section 8.3</a> of [<a href="#OpenID.Federation" class="cite xref">OpenID.Federation</a>]</span>.<a href="#section-2-4" class="pilcrow">¶</a></p>
-<p id="section-2-5"><strong>Federation Registration Entity</strong><a href="#section-2-5" class="pilcrow">¶</a></p>
-<p id="section-2-6">An Intermediate Entity operated by a Federation Registration Operator, through which the operator registers the Entities of Federation Members. There is one Federation Registration Entity per Federation Registration Operator, so their number grows as operators join. It issues Subordinate Statements for the Entities it registers, pins the metadata values checked during registration, and applies the Registration Policies of <span>[<a href="#SIB.Registration" class="cite xref">SIB.Registration</a>]</span>.<a href="#section-2-6" class="pilcrow">¶</a></p>
-<p id="section-2-7"><strong>Trust Mark Issuers</strong><a href="#section-2-7" class="pilcrow">¶</a></p>
-<p id="section-2-8">Trust Mark Issuers are not yet defined for BAS, see <span><a href="#" class="relref">Section 5</a> of [<a href="#BAS.Rules" class="cite xref">BAS.Rules</a>]</span>.<a href="#section-2-8" class="pilcrow">¶</a></p>
+<p id="section-2-1">
+<img style="margin-bottom: 15px;" align="center" src="img/bas-structure.png"></img>
+</div>
+
+
+<strong>Figure 1</strong>: OpenID Federation structure for BAS.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2"><strong>System Access Trust Anchor</strong><a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-3">The Trust Anchor is the root of the federation and is operated by Digg as the Federation Operator. Participants within the federation configure trust to the federation by trusting the Trust Anchor federation key, see <a href="#bas_federation_environments" class="internal xref">BAS Federation Environments</a> below. In the Subordinate Statement it issues for each Federation Registration Entity.<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-4"><strong>Resolver</strong><a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">The Trust Anchor exposes a resolve endpoint for resolving the metadata of Entities in the federation, according to <span><a href="https://openid.net/specs/openid-federation-1_0.html" class="relref">Section 8.3</a> of [<a href="#OpenID.Federation" class="cite xref">OpenID.Federation</a>]</span>.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6"><strong>Federation Registration Entity</strong><a href="#section-2-6" class="pilcrow">¶</a></p>
+<p id="section-2-7">An Intermediate Entity operated by a Federation Registration Operator, through which the operator registers the Entities of Federation Members. There is one Federation Registration Entity per Federation Registration Operator, so their number grows as operators join. It issues Subordinate Statements for the Entities it registers, pins the metadata values checked during registration, and applies the Registration Policies of <span>[<a href="#SIB.Registration" class="cite xref">SIB.Registration</a>]</span>.<a href="#section-2-7" class="pilcrow">¶</a></p>
+<p id="section-2-8"><strong>Trust Mark Issuers</strong><a href="#section-2-8" class="pilcrow">¶</a></p>
+<p id="section-2-9">Trust Mark Issuers are not yet defined for BAS, see <span><a href="#" class="relref">Section 5</a> of [<a href="#BAS.Rules" class="cite xref">BAS.Rules</a>]</span>.<a href="#section-2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="joining_the_federation">
@@ -1436,12 +1436,18 @@ li > p:last-of-type:only-child {
                   <code>https://fed.ena-infrastructure.se/trustanchor/resolve</code>
 </td>
               </tr>
-              <tr>
-                <td class="text-left" rowspan="1" colspan="1">Trust Anchor Federation Key</td>
-                <td class="text-left" rowspan="1" colspan="1">To be added (PEM and JWK)</td>
-              </tr>
             </tbody>
           </table>
+<div id="sandbox_trust_anchor_key">
+<section id="section-5.1.1.1">
+            <h5 id="name-trust-anchor-federation-key">
+<a href="#section-5.1.1.1" class="section-number selfRef">5.1.1.1. </a><a href="#name-trust-anchor-federation-key" class="section-name selfRef">Trust Anchor Federation Key</a>
+            </h5>
+<aside id="section-5.1.1.1-1">
+              <p id="section-5.1.1.1-1.1">The Trust Anchor Federation Key is to be added in PEM and JWK format.<a href="#section-5.1.1.1-1.1" class="pilcrow">¶</a></p>
+</aside>
+</section>
+</div>
 </section>
 </div>
 <div id="production_federation_registration_entities">
@@ -1501,12 +1507,18 @@ li > p:last-of-type:only-child {
                   <code>https://qa.fed.ena-infrastructure.se/trustanchor/resolve</code>
 </td>
               </tr>
-              <tr>
-                <td class="text-left" rowspan="1" colspan="1">Trust Anchor Federation Key</td>
-                <td class="text-left" rowspan="1" colspan="1">To be added (PEM and JWK)</td>
-              </tr>
             </tbody>
           </table>
+<div id="sandbox_trust_anchor_key-1">
+<section id="section-5.2.1.1">
+            <h5 id="name-trust-anchor-federation-key-2">
+<a href="#section-5.2.1.1" class="section-number selfRef">5.2.1.1. </a><a href="#name-trust-anchor-federation-key-2" class="section-name selfRef">Trust Anchor Federation Key</a>
+            </h5>
+<aside id="section-5.2.1.1-1">
+              <p id="section-5.2.1.1-1.1">The Trust Anchor Federation Key is to be added in PEM and JWK format.<a href="#section-5.2.1.1-1.1" class="pilcrow">¶</a></p>
+</aside>
+</section>
+</div>
 </section>
 </div>
 </section>
@@ -1542,12 +1554,38 @@ li > p:last-of-type:only-child {
                   <code>https://fed.sandbox.ena-infrastructure.se/trustanchor/resolve</code>
 </td>
               </tr>
-              <tr>
-                <td class="text-left" rowspan="1" colspan="1">Trust Anchor Federation Key</td>
-                <td class="text-left" rowspan="1" colspan="1">To be added (PEM and JWK)</td>
-              </tr>
             </tbody>
           </table>
+<div id="sandbox_trust_anchor_key-2">
+<section id="section-5.3.1.1">
+            <h5 id="name-trust-anchor-federation-key-3">
+<a href="#section-5.3.1.1" class="section-number selfRef">5.3.1.1. </a><a href="#name-trust-anchor-federation-key-3" class="section-name selfRef">Trust Anchor Federation Key</a>
+            </h5>
+<p id="section-5.3.1.1-1">As PEM-encoded key file:<a href="#section-5.3.1.1-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.3.1.1-2">
+<pre>-----BEGIN PUBLIC KEY-----
+MIGbMBAGByqGSM49AgEGBSuBBAAjA4GGAAQBOhL9UMgAXPXnr/DwLFTGvcSNyOUT
+LiSKpVLcaqZXnzTco8TQty1p/TBFaXmGLsuj2QuMhvNYPTKK2bWgjIXQvOAB6xBc
+0yCh2NTS4BmhoXzsqjeKWKKSFsmta0Wx9RCnAwrYm7CKOBisaUMnIipq/LvXNM0p
+VykOt4mNcoGNVMxexMI=
+-----END PUBLIC KEY-----
+</pre><a href="#section-5.3.1.1-2" class="pilcrow">¶</a>
+</div>
+<p id="section-5.3.1.1-3">As JWK:<a href="#section-5.3.1.1-3" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-5.3.1.1-4">
+<pre>{
+  "crv": "P-521",
+  "kty": "EC",
+  "x": "AToS_VDIAFz156_w8CxUxr3EjcjlEy4kiqVS3GqmV5803KPE0Lctaf0wRWl5hi7Lo9kLjIbzWD0yitm1oIyF0Lzg",
+  "y": "AesQXNMgodjU0uAZoaF87Ko3iliikhbJrWtFsfUQpwMK2JuwijgYrGlDJyIqavy71zTNKVcpDreJjXKBjVTMXsTC",
+  "kid": "mjavJGIFqjkU0jfIohjKik4CIl6HROb9jTVYrKFdZtw",
+  "alg": "ES512",
+  "use": "sig"
+}
+</pre><a href="#section-5.3.1.1-4" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
 </section>
 </div>
 </section>
